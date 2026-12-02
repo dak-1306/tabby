@@ -7,13 +7,8 @@ import { StorageStats } from "../types";
 import { STORAGE_KEY } from "@/constants";
 
 export const useProfileSettings = () => {
-  const {
-    members,
-    currentUserId,
-    updateCurrentUserProfile,
-    importData,
-    resetData,
-  } = useAppStore();
+  const { members, currentUserId, updateCurrentUserProfile, importData } =
+    useAppStore();
 
   const currentUser = useMemo(
     () => members.find((m) => m.id === currentUserId),
@@ -94,11 +89,6 @@ export const useProfileSettings = () => {
     reader.readAsText(file);
   };
 
-  const handleResetApp = () => {
-    resetData();
-    calculateStorageSize();
-  };
-
   return {
     form,
     isSaved,
@@ -108,6 +98,5 @@ export const useProfileSettings = () => {
     handleSave,
     handleExportData,
     handleImportData,
-    handleResetApp,
   };
 };
